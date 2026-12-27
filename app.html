@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أول رد — التطبيق</title>
+<meta name="description" content="٢٤ سؤال بيوصلوا على واتساب، ولكل واحد رد جاهز ببيانات متجرك.">
+<style>
+:root{--cream:#f7f2e8;--card:#fff;--ink:#1c1a17;--muted:#6f665a;--accent:#1f6b4f;--num:#a35a24;--line:#e7e0d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.top{background:var(--accent);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:54px}
+.top b{font-size:15px}
+.top a{margin-inline-start:auto;color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px}
+h1{font-size:26px;line-height:1.35;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.fld input,.fld select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tones{display:flex;gap:6px}
+.tone{flex:1;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:11px;padding:9px 4px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tone.on{background:#e8f2ec;border-color:#9dc3b1;color:var(--accent)}
+.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--accent);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1.5px solid var(--accent);margin-top:9px}
+.grp{margin:26px 0 8px;font-size:18px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card .q{font-weight:800;font-size:15.5px;margin:0 0 8px}
+.card .a{color:#2c2a26;font-size:14.5px;line-height:1.7;white-space:pre-wrap;margin:0 0 10px}
+.cp{border:1px solid var(--line);background:#fff;color:var(--accent);font:inherit;font-size:13px;font-weight:800;padding:8px 14px;border-radius:10px;cursor:pointer}
+.cp.ok{background:#e8f2ec;border-color:#9dc3b1}
+.foot{color:var(--muted);font-size:12.5px;margin:26px 0 40px}
+</style></head><body>
+<div class="top"><div class="wrap"><b>أول رد</b><a href="./">الصفحة</a></div></div>
+<div class="wrap">
+<h1>٢٤ رد جاهز على أسئلة الزباين</h1>
+<p class="sub">املا بيانات متجرك مرة واحدة، وكل الردود تتكتب على مقاسك — تنسخها وتبعتها على واتساب.</p>
+<div class="panel">
+  <label class="fld"><span>اسم المتجر</span><input id="f-store" value="نور ستور"></label>
+  <label class="fld"><span>المنتج</span><input id="f-product" value="طقم ملايات"></label>
+  <div class="two">
+    <label class="fld"><span>السعر</span><input id="f-price" value="750 ج.م"></label>
+    <label class="fld"><span>مدة التوصيل</span><input id="f-delivery" value="٢ لـ ٤ أيام"></label>
+  </div>
+  <label class="fld"><span>طرق الدفع</span><input id="f-pay" value="الدفع عند الاستلام أو فودافون كاش"></label>
+  <label class="fld"><span>نبرة الردود</span>
+    <div class="tones">
+      <button class="tone on" data-t="ودود">ودود</button>
+      <button class="tone" data-t="مباشر">مباشر</button>
+      <button class="tone" data-t="مختصر">مختصر</button>
+    </div>
+  </label>
+  <button class="btn" id="gen">جهّز الردود</button>
+  <button class="btn alt" id="copyAll">انسخ كل الردود</button>
+</div>
+<div id="out"></div>
+<p class="foot">الردود قوالب: راجع أي سطر فيه وعد (سعر / شحن / استبدال) على سياستك قبل الإرسال.</p>
+</div>
+<script>
+var DATA = [{"t": "السعر", "q": "السعر كام؟", "a": "سعر {product} عندنا {price}.", "x": "السعر ثابت ومفيش مفاجآت في الآخر."}, {"t": "السعر", "q": "في خصم؟", "a": "مفيش خصم على {product} دلوقتي، بس السعر {price} شامل كل حاجة.", "x": "لو خدت قطعتين مع بعض بندبرلك سعر أحسن — قولي وأنا أظبطه."}, {"t": "السعر", "q": "ليه أغلى من غيرك؟", "a": "{product} عندنا {price}، والفرق إن اللي بتاخده مضمون: {product} أصلي وبنساعدك لو حصل أي مشكلة.", "x": "تقدر تقارن براحتك، وأنا موجود لأي سؤال."}, {"t": "السعر", "q": "السعر شامل الشحن؟", "a": "{price} هو سعر {product} نفسه، والشحن بيتحسب على حسب المكان وأنا بقولك الرقم قبل ما تأكد.", "x": "مفيش أي مبلغ بيتضاف من غير ما تعرفه."}, {"t": "المقاس والمواصفات", "q": "في مقاسي؟", "a": "{product} متوفر بمقاسات مختلفة — قولي مقاسك وأنا أتأكدلك من المتاح على طول.", "x": "ولو المقاس خلص بقولك بصراحة مش بسكت."}, {"t": "المقاس والمواصفات", "q": "المقاسات بتعمل إيه؟", "a": "مقاسات {product} مكتوبة بالسنتيمتر جوه الصور، ولو محتاج مساعدة قولي طولك ووزنك وأنا أرشحلك المقاس.", "x": "الاستبدال في المقاس متاح خلال المدة اللي بنتفق عليها."}, {"t": "المقاس والمواصفات", "q": "الخامة إيه؟", "a": "{product} خامته زي ما هي موضحة في الوصف بالظبط، ولو في أي تفصيلة مش واضحة قولي وأنا أوضحها بالتفصيل.", "x": "بعتلك صور حقيقية كمان لو تحب."}, {"t": "المقاس والمواصفات", "q": "في ألوان تانية؟", "a": "{product} متوفر في أكتر من لون — قولي اللون اللي بتحبه وأنا أقولك المتاح دلوقتي.", "x": "لو اللون اللي عايزه خلص، بقولك امتى يرجع."}, {"t": "التوفر", "q": "لسه متوفر؟", "a": "أيوه، {product} متوفر دلوقتي.", "x": "لو الكمية محدودة بقولك على طول عشان تلحق."}, {"t": "التوفر", "q": "امتى يرجع؟", "a": "{product} مش متوفر دلوقتي، وبيرجع على حسب التوريد — لو حابب أحجزلك واحد وأبلغك أول ما يوصل قولي.", "x": "مش هسيبك تستنى من غير ميعاد."}, {"t": "التوفر", "q": "عندك كمية؟", "a": "متوفر من {product} أكتر من قطعة، قولي الكمية اللي محتاجها وأنا أجهزها.", "x": "لو الكمية كبيرة، قولي بدري عشان أظبطها."}, {"t": "التوفر", "q": "في جديد؟", "a": "في جديد نازل قريب، ولو حابب أبعتهولك أول ما ينزل قولي.", "x": "وممكن أقولك على {product} المتاح دلوقتي لو تحب."}, {"t": "الشحن", "q": "الشحن بكام؟", "a": "الشحن على حسب المكان، وبقولك الرقم النهائي قبل ما تأكد الأوردر.", "x": "التوصيل بيتم في مدة {delivery}."}, {"t": "الشحن", "q": "يوصل امتى؟", "a": "الأوردر بيوصلك في حدود {delivery} من وقت التأكيد.", "x": "وببعتلك رقم الشحنة أول ما تطلع."}, {"t": "الشحن", "q": "بتوصلوا لمحافظات؟", "a": "بنوصل لكل المحافظات، وبقولك ميعاد التوصيل بالظبط على حسب مكانك.", "x": "قولي محافظتك وأنا أرد عليك بالتفاصيل."}, {"t": "الشحن", "q": "أقدر أستلم من الفرع؟", "a": "أيوه، تقدر تستلم من الفرع لو تحب — قولي وأنا أظبطلك الميعاد.", "x": "الاستلام من الفرع بيوفر عليك مصاريف الشحن."}, {"t": "الدفع", "q": "أدفع عند الاستلام؟", "a": "أيوه، الدفع عند الاستلام متاح.", "x": "بتدفع لما الأوردر يوصلك وتشوفه."}, {"t": "الدفع", "q": "فودافون كاش؟", "a": "بنقبل {pay}.", "x": "بعد التحويل بتبعتلي صورة الإيصال وأنا أأكد الأوردر على طول."}, {"t": "الدفع", "q": "تقسيط؟", "a": "التقسيط مش متاح على {product} دلوقتي، والدفع {pay}.", "x": "لو محتاج ترتيب تاني قولي ونشوف."}, {"t": "الدفع", "q": "محتاج فاتورة؟", "a": "أيوه، بنبعتلك فاتورة بالأوردر فيها {product} والسعر {price}.", "x": "قولي لو محتاجها باسم معين."}, {"t": "الثقة والاسترجاع", "q": "انت فين؟", "a": "احنا في مصر، والشغل كله من عندنا مباشرة — تقدر تكلمني في أي وقت.", "x": "ولو حابب تشوف شغلنا الحقيقي بعتلك صور."}, {"t": "الثقة والاسترجاع", "q": "أرجع لو مش عاجبني؟", "a": "الاسترجاع متاح لو المنتج زي ما وصلك، وبنتفق على التفاصيل قبل الشراء.", "x": "الاستبدال في المقاس أسهل وأسرع لو ده اللي محتاجه."}, {"t": "الثقة والاسترجاع", "q": "في ضمان؟", "a": "{product} عليه ضمان ضد عيوب الصناعة، ولو حصلت مشكلة بنحلها معاك.", "x": "أي عيب في الخامة بيتعوض."}, {"t": "الثقة والاسترجاع", "q": "أشوف صور حقيقية؟", "a": "أيوه، بعتلك صور وفيديو حقيقي لـ{product} مش صور من النت.", "x": "تقدر تتأكد من كل تفصيلة قبل ما تدفع."}];
+var tone = 'ودود';
+var PRE = {'ودود':'أهلاً بيك، ', 'مباشر':'', 'مختصر':''};
+var POST = {'ودود':' وأنا تحت أمرك في أي وقت.', 'مباشر':' لو محتاج تفصيلة تانية قولي.', 'مختصر':''};
+function val(id){return (document.getElementById(id).value||'').trim();}
+function fill(t){
+  return t.replace(/\{store\}/g, val('f-store')).replace(/\{product\}/g, val('f-product'))
+          .replace(/\{price\}/g, val('f-price')).replace(/\{delivery\}/g, val('f-delivery'))
+          .replace(/\{pay\}/g, val('f-pay'));
+}
+function answer(item){
+  var a = PRE[tone] + item.a + ' ' + item.x;
+  if (tone === 'مختصر') a = item.a;
+  return fill(a).replace(/\s+/g,' ').trim();
+}
+function render(){
+  var out = document.getElementById('out');
+  out.innerHTML = '';
+  var last = null;
+  DATA.forEach(function(item, i){
+    if (item.t !== last){ var h=document.createElement('div'); h.className='grp'; h.textContent=item.t; out.appendChild(h); last=item.t; }
+    var card=document.createElement('div'); card.className='card';
+    var q=document.createElement('p'); q.className='q'; q.textContent=(i+1)+'. '+item.q;
+    var a=document.createElement('p'); a.className='a'; a.textContent=answer(item);
+    var b=document.createElement('button'); b.className='cp'; b.textContent='انسخ';
+    b.onclick=function(){ copy(a.textContent, b); };
+    card.appendChild(q); card.appendChild(a); card.appendChild(b); out.appendChild(card);
+  });
+}
+function copy(text, btn){
+  var done=function(){ if(btn){btn.textContent='اتنسخ ✓'; btn.classList.add('ok'); setTimeout(function(){btn.textContent='انسخ'; btn.classList.remove('ok')},1500);} };
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){fb(text,done)}); }
+  else fb(text,done);
+}
+function fb(text, done){
+  var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta); done();
+}
+document.querySelectorAll('.tone').forEach(function(b){
+  b.onclick=function(){ document.querySelectorAll('.tone').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); tone=b.dataset.t; render(); };
+});
+document.getElementById('gen').onclick=render;
+document.getElementById('copyAll').onclick=function(){
+  var all=DATA.map(function(it,i){return (i+1)+'. '+it.q+'\n'+answer(it);}).join('\n\n');
+  copy(all, document.getElementById('copyAll'));
+};
+render();
+</script></body></html>
