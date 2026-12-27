@@ -47,8 +47,11 @@ footer.foot{margin-top:58px;color:var(--muted);font-size:13px}
 @media (max-width:560px){.cards,.cards.three{grid-template-columns:1fr}.hero h1{font-size:30px}.chip{min-width:0;flex:1;padding:12px 14px}.card{min-height:0;padding:13px 16px}section.sec{margin-top:44px}.hero{padding-top:34px}}
 """
 
+AR='٠١٢٣٤٥٦٧٨٩'
+def lat(x):
+    return ''.join(str(AR.index(c)) if c in AR else c for c in str(x))
 def card(n,t,d):
-    return '<div class="card"><div class="n">%s</div><div class="t">%s</div><div class="d">%s</div></div>'%(html.escape(str(n)),html.escape(t),html.escape(d))
+    return '<div class="card"><div class="n">%s</div><div class="t">%s</div><div class="d">%s</div></div>'%(html.escape(lat(n)),html.escape(t),html.escape(d))
 def section(title,cards,cls='cards'):
     return '<section class="sec"><h2>%s</h2><div class="%s">%s</div></section>'%(html.escape(title),cls,''.join(cards))
 def faq_section(title,items):
