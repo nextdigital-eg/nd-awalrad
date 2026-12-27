@@ -31,6 +31,8 @@ section.sec h2{font-size:26px;margin:0 0 20px;letter-spacing:-.3px;text-align:ri
 .card .n{grid-area:1/1;color:var(--num);font-weight:800;font-size:19px;line-height:1.2}
 .card .t{grid-area:1/2;font-weight:700;font-size:16.5px;line-height:1.35}
 .card .d{grid-area:2/1/3/3;color:var(--muted);font-size:13.5px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.sep{margin:14px 0 0;background:var(--card);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.sep b{color:var(--ink)}
 .faq .row{padding:18px 0;border-top:1px solid rgba(28,26,23,.10)}
 .faq .row:first-child{border-top:0;padding-top:0}
 .faq .q{font-weight:700;font-size:16.5px;margin:0 0 6px}
@@ -79,8 +81,9 @@ secs=[
   card('٤','الشحن','بكام، يوصل امتى، المحافظات، الاستلام'),
   card('٥','الدفع','عند الاستلام، فودافون كاش، تقسيط، فاتورة'),
   card('٦','الثقة والاسترجاع','انت فين، الاسترجاع، الضمان، صور حقيقية'),
- ],'cards three'),
- section('لمين',[
+ ],'cards three')
+ + '<p class="sep"><b>أول رد = قبل الأوردر.</b> الرسالة اللي بعد الأوردر (تأكيد، شحن، استلام، تقييم) دي منتج تاني اسمه <b>رسائل المتابعة</b>. محتاج الاتنين؟ في باقة أرخص من الاتنين مع بعض — كلّمنا على واتساب.</p>'
+ + section('لمين',[
   card('١','أكل بيتي','أسعار وأوزان ومواعيد'),
   card('٢','ملابس','مقاسات واستبدال'),
   card('٣','إكسسوارات','أسئلة كتير وأوردرات صغيرة'),
